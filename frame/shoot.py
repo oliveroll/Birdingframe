@@ -212,7 +212,11 @@ def _frame_css(headline_px, eyebrow_px, lowercase, pad_top, pad_side, pad_bottom
         f".view#v0 {{ height: 100% !important; flex: 1 1 100% !important; padding: 6px 0 !important; }}"
         f".gcollage {{ max-width: none !important; }}"
         f".static-head {{ padding: 0 8px 14px !important; }}"
-        f".static-head .pre {{ font-size: {eyebrow_px}px !important; }}"
+        # The station's narrow layout fixes the eyebrow at height 17px (sized for
+        # its 13px font) with overflow hidden; at the frame's larger size that
+        # cut descenders, e.g. the "y" in a custom title.
+        f".static-head .pre {{ font-size: {eyebrow_px}px !important;"
+        " height: auto !important; padding-bottom: 3px !important; }"
         f".static-head h1 {{ font-size: {headline_px}px !important; }}"
         ".gtile-label text { fill: #000 !important; filter: none !important;"
         " font-weight: 400 !important; }"
